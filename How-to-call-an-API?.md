@@ -26,6 +26,7 @@ URL = "http://127.0.0.1:8000{}"
 ```
 # Query methods
 ## Query parameters
+![Screenshot 2022-11-17 213018](https://user-images.githubusercontent.com/45918782/202565920-60dce1f6-e556-415d-899a-6c60f299b379.png)
 To specify the query parameters you can define a dictionary with the parameter name as a key and the value as a value, and then use a `param` argument inside a function
 ```python
 #parameters
@@ -36,10 +37,11 @@ r = requests.post(URL.format("/login_query"), params=params)
 r.json()
 ```
 ## Request Body Schema
+![Screenshot 2022-11-17 213018](https://user-images.githubusercontent.com/45918782/202566109-d8b6c28a-d43a-496f-8db3-1a37ee39c2b2.png)
 In order to specify the body schema `(payload)` you also need to use a dictionary, but instead of `param` argument you have to use `json`
 ```python
 # parameters
-data = {"email_or_username": "test", "password": "test"}
+data = {"username": "test", "email": "test@test.com", "password": "test"}
 # request
 r = requests.post(URL.format("/login"), json=data)
 # result as a dict
@@ -49,6 +51,7 @@ An example of the json can be seen on the right. `Note: This example is only sho
 ![Screenshot 2022-11-17 213018](https://user-images.githubusercontent.com/45918782/202557157-98d9ad69-87f3-4e77-a4ca-000b62b7d8b1.png)
 
 ## Path parameters
+![Screenshot 2022-11-17 213018](https://user-images.githubusercontent.com/45918782/202566268-9738b999-2e39-401a-b3c2-f3977e5530df.png)
 The path parameters are a part of the URL and can be specified in the URl
 ```python
 # request
